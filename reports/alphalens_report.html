@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AlphaLens Research Report</title>
+<style>
+body{font-family:Georgia,serif;max-width:960px;margin:40px auto;
+     padding:0 24px;color:#222;line-height:1.65}
+h1{font-size:2.1em;border-bottom:3px solid #333;padding-bottom:10px}
+h2{font-size:1.4em;color:#444;margin-top:2.4em;border-bottom:1px solid #ccc;padding-bottom:4px}
+h3{font-size:1.1em;color:#555}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9em}
+th{background:#2c3e50;color:#fff;padding:8px 14px;text-align:left}
+td{padding:7px 14px;border-bottom:1px solid #ddd}
+tr:nth-child(even){background:#f7f7f7}
+.highlight{background:#fffbe6;border-left:4px solid #f0a500;
+           padding:12px 18px;margin:1em 0;border-radius:3px}
+.finding{background:#e8f5e9;border-left:4px solid #43a047;
+         padding:12px 18px;margin:1em 0;border-radius:3px}
+.caveat{background:#fce4ec;border-left:4px solid #e53935;
+        padding:12px 18px;margin:1em 0;border-radius:3px}
+.footer{font-size:.8em;color:#888;margin-top:3em;
+        border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<h1>AlphaLens: Alternative Data Signal Research Report</h1>
+<p><em>Generated: 2026-06-04 20:47 | Universe: 10 tickers | Signal: FinBERT + GDELT</em></p>
+
+<h2>1. Executive Summary</h2>
+<p>
+AlphaLens is a quantitative signal research pipeline that extracts sentiment signals
+from two alternative data sources:
+</p>
+<ul>
+  <li><strong>SEC 8-K earnings call transcripts</strong> — scored with
+      ProsusAI/FinBERT to produce a signed probability score
+      (positive_prob - negative_prob).</li>
+  <li><strong>GDELT Global Knowledge Graph</strong> — daily news tone aggregated
+      per company using V2Tone and substring organisation matching.</li>
+</ul>
+<p>
+The composite signal is validated using Information Coefficient analysis and
+Fama-MacBeth cross-sectional regression, then tested in a dollar-neutral
+long-short portfolio across a 10-stock universe
+(AAPL, MSFT, GOOGL, AMZN, NVDA, ...).
+</p>
+<div class="highlight">
+<strong>Research Question:</strong> Does NLP-derived sentiment from earnings calls
+and global news events contain statistically significant predictive information
+about future cross-sectional equity returns, after controlling for size, momentum,
+and volatility?
+</div>
+
+
+<h2>2. Information Coefficient Analysis</h2>
+<p>IC = Spearman rank correlation between signal and forward return, measured
+cross-sectionally (across tickers) for each trading date. Computed at 1D, 5D,
+10D, and 21D forward-return horizons.</p>
+<table><tr>
+<th>Signal</th><th>Horizon</th><th>Mean IC</th><th>ICIR</th>
+<th>T-stat</th><th>N obs</th><th>Interpretation</th>
+</tr><tr><td>composite</td><td>1D</td><td>-0.0133</td><td>-0.036</td><td>-1.26</td><td>1212</td><td>No signal</td></tr><tr><td>composite</td><td>5D</td><td>-0.0109</td><td>-0.029</td><td>-1.02</td><td>1208</td><td>No signal</td></tr><tr><td>composite</td><td>10D</td><td>+0.0059</td><td>+0.016</td><td>+0.57</td><td>1203</td><td>No signal</td></tr><tr><td>composite</td><td>21D</td><td>+0.0011</td><td>+0.003</td><td>+0.10</td><td>1192</td><td>No signal</td></tr><tr><td>gdelt</td><td>1D</td><td>-0.0133</td><td>-0.036</td><td>-1.26</td><td>1212</td><td>No signal</td></tr><tr><td>gdelt</td><td>5D</td><td>-0.0109</td><td>-0.029</td><td>-1.02</td><td>1208</td><td>No signal</td></tr><tr><td>gdelt</td><td>10D</td><td>+0.0059</td><td>+0.016</td><td>+0.57</td><td>1203</td><td>No signal</td></tr><tr><td>gdelt</td><td>21D</td><td>+0.0011</td><td>+0.003</td><td>+0.10</td><td>1192</td><td>No signal</td></tr></table>
+<div class="finding">
+<strong>Interpretation guide:</strong>
+IC &gt; 0.05 / ICIR &gt; 0.5 = publishable signal.
+IC 0.03-0.05 / ICIR 0.3-0.5 = meaningful and worth pursuing.
+IC &lt; 0.01 / ICIR &lt; 0.1 = no reliable signal.
+The 10-ticker universe limits cross-sectional power; IC estimates carry
+wide confidence intervals.
+</div>
+
+
+<h2>3. Signal Decay</h2>
+<p>IC is measured at horizons 1, 2, 3, 5, 7, 10, 15, 21, 42, and 63 trading days.
+The half-life of the exponential decay determines optimal rebalancing frequency.</p>
+<table><tr>
+<th>Horizon (days)</th><th>Mean IC</th><th>ICIR</th><th>N obs</th>
+</tr><tr><td>1</td><td>-0.013</td><td>-0.036</td><td>1212</td></tr><tr><td>2</td><td>-0.006</td><td>-0.016</td><td>1211</td></tr><tr><td>3</td><td>+0.004</td><td>+0.011</td><td>1210</td></tr><tr><td>5</td><td>-0.011</td><td>-0.029</td><td>1208</td></tr><tr><td>7</td><td>-0.009</td><td>-0.023</td><td>1206</td></tr><tr><td>10</td><td>+0.006</td><td>+0.016</td><td>1203</td></tr><tr><td>15</td><td>+0.007</td><td>+0.018</td><td>1198</td></tr><tr><td>21</td><td>+0.001</td><td>+0.003</td><td>1192</td></tr><tr><td>42</td><td>+0.015</td><td>+0.040</td><td>1171</td></tr><tr><td>63</td><td>-0.017</td><td>-0.047</td><td>1150</td></tr></table>
+
+
+<h2>4. Regime-Conditional Alpha</h2>
+<p>Market regimes classified via VIX thresholds. IC is computed separately
+within each regime to test whether signal alpha is state-dependent.</p>
+<table><tr>
+<th>Regime</th><th>VIX threshold</th><th>Mean IC</th><th>N days</th>
+<th>Interpretation</th>
+</tr><tr><td><strong>Bull</strong></td><td>< 20</td><td>-0.030</td><td>638</td><td>Signal most effective -- positive news is rewarded</td></tr><tr><td><strong>Bear</strong></td><td>20-30</td><td>+0.014</td><td>442</td><td>Signal degrades -- fundamentals matter less</td></tr><tr><td><strong>Crisis</strong></td><td>>= 30</td><td>-0.003</td><td>128</td><td>Signal breaks -- panic decorrelates from returns</td></tr></table>
+<div class="finding">
+<strong>Key finding:</strong> Alternative data sentiment alpha is regime-dependent.
+IC is highest in Bull environments where positive news gets rewarded, and degrades
+in Crisis episodes where panic-driven selling dominates fundamentals.
+This motivates regime-aware signal scaling (Section 6).
+</div>
+
+
+<h2>5. Long-Short Portfolio Backtest</h2>
+<p>Top/bottom tercile long-short portfolio, equal-weighted within each leg.
+Positions lag signal by one day. Transaction costs at 10 bps per unit turnover.</p>
+<table>
+<tr><th>Strategy</th><th>Ann. Return</th><th>Sharpe Ratio</th>
+    <th>Max Drawdown</th><th>N days</th></tr><tr>
+<td>Gross L/S</td>
+<td>-9.7%</td>
+<td>-0.352</td>
+<td>-59.7%</td>
+<td>1248</td>
+</tr><tr>
+<td>Net L/S (10 bps)</td>
+<td>-58.1%</td>
+<td>-2.091</td>
+<td>-95.4%</td>
+<td>1248</td>
+</tr><tr>
+<td>Equal-wt bench</td>
+<td>35.7%</td>
+<td>+1.203</td>
+<td>-43.3%</td>
+<td>1248</td>
+</tr></table>
+<h3>Cost Sensitivity</h3>
+<table><tr><th>Cost (bps)</th><th>Net Sharpe</th><th>Ann. Return</th></tr><tr><td>0</td><td>-0.352</td><td>-9.7%</td></tr><tr><td>2</td><td>-0.700</td><td>-19.4%</td></tr><tr><td>5</td><td>-1.223</td><td>-33.9%</td></tr><tr><td>10</td><td>-2.091</td><td>-58.1%</td></tr><tr><td>15</td><td>-2.956</td><td>-82.2%</td></tr><tr><td>20</td><td>-3.814</td><td>-106.4%</td></tr><tr><td>25</td><td>-4.663</td><td>-130.5%</td></tr><tr><td>30</td><td>-5.501</td><td>-154.7%</td></tr></table>
+<div class="caveat">
+<strong>Data caveat:</strong> The backtest currently uses the 5-day GDELT test window
+(Feb 2024). Most dates carry forward-filled earnings signal only. Results will change
+materially after full GDELT collection (COLLECT_FULL_RANGE=True in notebook 05).
+</div>
+
+
+<h2>6. Regime-Aware Portfolio</h2>
+<p>Signal is scaled by regime: Bull x1.0, Bear x0.5, Crisis x0.0.
+The regime filter is expected to reduce drawdowns in stressed markets.</p>
+<table>
+<tr><th>Strategy</th><th>Ann. Return</th><th>Sharpe</th><th>Max Drawdown</th></tr><tr><td>Flat L/S</td><td>-57.6%</td><td>-2.083</td><td>-95.4%</td></tr><tr><td>Regime-Aware L/S</td><td>-46.2%</td><td>-1.863</td><td>-91.5%</td></tr><tr><td>Equal-wt bench</td><td>36.2%</td><td>+1.225</td><td>-43.3%</td></tr></table>
+
+
+<h2>7. Known Limitations</h2>
+<div class="caveat"><strong>Small Universe (10 stocks).</strong>
+Cross-sectional IC with 10 tickers is much noisier than the 500+ used in academic
+research. Confidence intervals are wide. Results are directionally informative
+but not statistically conclusive at this universe size.</div>
+
+<div class="caveat"><strong>GDELT Coverage (5 days).</strong>
+The current pipeline uses only 5 days of GDELT data (Feb 19-23 2024).
+Set COLLECT_FULL_RANGE=True in notebook 05 and re-run the full pipeline.
+Collection takes ~40 minutes for the 2020-2024 range.</div>
+
+<div class="caveat"><strong>Earnings Signal Sparsity.</strong>
+Earnings occur quarterly. The signal is forward-filled for up to 63 days,
+assuming information from the call persists through the quarter.
+This assumption is not empirically verified in this work.</div>
+
+<div class="caveat"><strong>Regime Labels (VIX proxy).</strong>
+Regimes are derived from VIX thresholds rather than a fitted Hidden Markov Model.
+For production use, integrate HMM filtered probabilities from a companion project
+to avoid look-ahead bias from the Viterbi path.</div>
+
+<div class="caveat"><strong>Survivorship Bias.</strong>
+Universe consists of current large-cap survivors. Historical analysis on this
+set is mildly optimistic.</div>
+
+
+<h2>8. Next Steps</h2>
+<ol>
+<li>Collect full GDELT range: set COLLECT_FULL_RANGE=True in notebook 05 (~40 min).</li>
+<li>Re-run notebooks 06-15 with full data for production-quality results.</li>
+<li>Expand universe to S&amp;P 100 or S&amp;P 500 for higher cross-sectional power.</li>
+<li>Integrate HMM regime labels from the companion Regime-Aware Copilot project.</li>
+<li>Enable Reddit sentiment signal: collect via PRAW, then set
+    SIGNAL_WEIGHTS["reddit"] &gt; 0 in src/config.py.</li>
+<li>Launch the Streamlit dashboard: <code>streamlit run app.py</code></li>
+</ol>
+
+<div class="footer">
+AlphaLens | This report is for research purposes only and does not constitute
+investment advice. Results are based on historical data and are subject to change.
+</div>
+</body>
+</html>

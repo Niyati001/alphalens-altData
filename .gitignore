@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb
+
+# Data — raw & processed (too large for git, regenerate via notebooks)
+data/raw/gdelt/
+data/raw/earnings/sec_raw/
+data/processed/
+
+# Model cache (HuggingFace FinBERT ~440 MB)
+.cache/
+~/.cache/
+
+# Large parquet signal files (optional — uncomment to exclude)
+# data/signals/
+
+# Streamlit cache
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp / diagnostic scripts
+_inspect.py
+
+# Reports (auto-generated, not source)
+# reports/   ← keep this — it's a build artifact worth showing
+
+# Secrets (just in case)
+.env
+*.env
+secrets.py
