@@ -12,8 +12,6 @@
 [![GDELT](https://img.shields.io/badge/Data-GDELT%20GKG%20v2.1-0066CC?style=for-the-badge)](https://www.gdeltproject.org)
 [![SEC](https://img.shields.io/badge/Filings-SEC%20EDGAR-003087?style=for-the-badge)](https://www.sec.gov)
 
-[![Stars](https://img.shields.io/github/stars/YOUR_USERNAME/alphalens-alt-data?style=flat-square&color=gold)](.)
-[![Last Commit](https://img.shields.io/github/last-commit/YOUR_USERNAME/alphalens-alt-data?style=flat-square&color=green)](.)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](.)
 
 </div>
