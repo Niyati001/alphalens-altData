@@ -253,18 +253,7 @@ py -m streamlit run app.py
 - [ ] HMM regime labels from companion project
 - [ ] Paper trading via Alpaca API
 
----
-
-## Resume Bullet
-
-> Built **AlphaLens**, a quantitative signal research pipeline that processed 117k+ GDELT Global Knowledge Graph records and SEC 8-K earnings filings through ProsusAI/FinBERT to extract daily sentiment signals for 10 mega-cap stocks over 5 years. Implemented Information Coefficient analysis across 1,200+ cross-sectional dates and Fama-MacBeth regression with Newey-West standard errors — identifying a statistically significant contrarian GDELT tone signal (t = −2.42, p = 0.016) that survives controls for momentum, volatility, and size. Built regime-conditional alpha analysis and a Streamlit research dashboard.
 
 ---
-
-<div align="center">
-
-*For full builder notes, design decisions, bug stories, and interview prep — see [PROJECT_STORY.md](PROJECT_STORY.md)*
-
-*For step-by-step build instructions — see [ALPHALENS_BUILD_GUIDE.md](ALPHALENS_BUILD_GUIDE.md)*
 
 </div>
