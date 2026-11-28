@@ -1,7 +1,7 @@
 """
 03_earnings_transcripts.py
 --------------------------
-Collects earnings call text using three sources in order of preference.
+I'm collecting earnings call text using three sources in order of preference.
 
 SOURCE PRIORITY:
   Option A  →  SEC EDGAR 8-K filings        (best — official, free, rich text)
@@ -11,8 +11,6 @@ SOURCE PRIORITY:
 SETUP REQUIRED FOR OPTION A:
   pip install sec-edgar-downloader
 
-Run from project root:
-  py notebooks/03_earnings_transcripts.py
 """
 
 import sys
