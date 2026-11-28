@@ -1,14 +1,12 @@
 """
 02_gdelt_test.py
 ----------------
-Tests the GDELT pipeline with correct column indices.
+This is for testing the GDELT pipeline with correct column indices.
 
 Root cause of the previous failure:
   Old code used cols 0/7/10  →  GKGRECORDID / Themes / V2Locations
   Correct indices are  1/13/15 →  DATE / Organizations / V2Tone
 
-Run from project root:
-  py notebooks/02_gdelt_test.py
 """
 
 import sys
