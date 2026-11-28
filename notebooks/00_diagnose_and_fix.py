@@ -1,7 +1,7 @@
 """
 00_diagnose_and_fix.py
 ----------------------
-Run this FIRST to see what is in each parquet and fix the pipeline.
+Running this FIRST to see what is in each parquet and fix the pipeline.
 
 Diagnoses:
   1. What date ranges each signal covers
@@ -9,10 +9,8 @@ Diagnoses:
   3. Why IC tearsheet only shows GDELT
   4. Why FM says not available
 
-Then rebuilds the composite correctly and re-runs IC + FM.
+Then rebuild the composite correctly and re-run IC + FM.
 
-Run from project root:
-  py notebooks/00_diagnose_and_fix.py
 """
 
 import sys
