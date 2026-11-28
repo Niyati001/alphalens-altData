@@ -20,8 +20,6 @@ Output:
 Install:
   pip install transformers torch
 
-Run:
-  py notebooks/04_finbert_scoring.py
 """
 
 import sys
